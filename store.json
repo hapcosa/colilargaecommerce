@@ -1,45 +1,36 @@
 {
-  "slug": "rayadito",
-  "name": "Piedras Rayadito",
-  "short_name": "Rayadito",
-  "tagline": "Taller de joyería y lapidación",
-  "description": "Ecommerce artesanal de joyería y lapidación de piedras de Chiloé.",
-  "email_signature": "Piedras Rayadito — joyería artesanal de Chiloé",
-  "email_from_name": "Piedras Rayadito - Taller de joyeria y lapidacion",
-  "domain": "piedrasdelrayadito.cl",
-  "rubro": "joyeria",
+  "slug": "colilarga",
+  "name": "Colilarga",
+  "short_name": "Colilarga",
+  "tagline": "Ropa confeccionada a mano",
+  "description": "Ecommerce de ropa confeccionada a mano.",
+  "email_signature": "Colilarga — ropa hecha a mano",
+  "email_from_name": "Colilarga - Ropa hecha a mano",
+  "domain": "colilarga.example.cl",
+  "rubro": "textil",
   "catalogs": [
     {
-      "slug": "joya",
-      "path": "joyas",
-      "label": "Joyas",
-      "singular": "Joya",
-      "category_type": "Joya",
-      "description": "Joyas artesanales de piedras de Chiloé — pulseras, collares, aros y más, hechos a mano.",
-      "item_label": "Joya artesanal"
-    },
-    {
-      "slug": "piedra",
-      "path": "piedras",
-      "label": "Piedras",
-      "singular": "Piedra",
-      "category_type": "Piedra",
-      "description": "Piedras lapidadas de Chiloé — ágatas, cuarzos y minerales del sur de Chile.",
-      "item_label": "Piedra lapidada"
+      "slug": "ropa",
+      "path": "ropa",
+      "label": "Ropa",
+      "singular": "Prenda",
+      "category_type": "Ropa",
+      "description": "Ropa confeccionada a mano — prendas tejidas y cosidas con lana y telas nobles, una por una.",
+      "item_label": "Prenda hecha a mano"
     }
   ],
   "web": {
-    "title": "Piedras Rayadito — Joyería y lapidación de piedras de Chiloé",
-    "description": "Joyería artesanal y lapidación de piedras de Chiloé. Piezas únicas hechas a mano en el sur de Chile.",
-    "location": "Chiloé, Chile",
-    "logo": "/logo-rayadito.png",
+    "title": "Colilarga — Ropa confeccionada a mano",
+    "description": "Ropa confeccionada a mano, prenda por prenda. Piezas de lana y telas nobles hechas con oficio en el sur de Chile.",
+    "location": "Chile",
+    "logo": "/logo-colilarga.png",
     "logo_width": 800,
     "logo_height": 294,
-    "og_footer": "Joyería y lapidación · Chiloé",
+    "og_footer": "Ropa hecha a mano · Chile",
     "contact": {
-      "email": "contacto@piedrasdelrayadito.cl",
-      "instagram_url": "https://instagram.com/piedrasdelrayadito",
-      "whatsapp_url": "https://wa.me/56950416291"
+      "email": "contacto@colilarga.example.cl",
+      "instagram_url": "https://instagram.com/colilarga-pendiente",
+      "whatsapp_url": "https://wa.me/56900000000"
     }
   }
 }

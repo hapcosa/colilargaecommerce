@@ -1,21 +1,21 @@
 {
   "expo": {
-    "name": "Rayadito Admin",
-    "slug": "rayadito-admin",
+    "name": "Colilarga Admin",
+    "slug": "colilarga-admin",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "rayaditoadmin",
+    "scheme": "colilargaadmin",
     "userInterfaceStyle": "dark",
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F4F1EC",
+        "backgroundColor": "#F5F1EC",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "cl.piedrasrayadito.admin",
+      "package": "cl.colilarga.admin",
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ]
@@ -29,7 +29,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#1D1D1B",
+          "backgroundColor": "#241F1C",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 240
         }
@@ -55,6 +55,6 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#1D1D1B"
+    "backgroundColor": "#241F1C"
   }
 }

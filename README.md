@@ -1,6 +1,6 @@
-# Piedras Rayadito — Ecommerce
+# Colilarga — Ecommerce
 
-Ecommerce artesanal de **joyería y lapidación de piedras de Chiloé**.
+Ecommerce de **ropa confeccionada a mano** (fork de Rayadito; ver `docs/FORK.md`).
 Monorepo con tres partes:
 
 | Carpeta | Qué es | Stack |

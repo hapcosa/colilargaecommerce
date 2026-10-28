@@ -1,4 +1,4 @@
-# AGENTS.md — Piedras Rayadito
+# AGENTS.md — Colilarga (fork de Piedras Rayadito)
 
 Guía para agentes (Claude Code, Codex, Cursor, etc.) y humanos que trabajen en este repo.
 Es la **fuente canónica**; `CLAUDE.md` la importa.

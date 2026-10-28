@@ -2,5 +2,5 @@
 export const legal = {
   /** Primera frase de términos y condiciones: qué vende la tienda. */
   businessDescription:
-    'Piedras Rayadito comercializa joyería artesanal y piedras lapidadas de Chiloé.',
+    'Colilarga comercializa ropa confeccionada a mano.',
 };
