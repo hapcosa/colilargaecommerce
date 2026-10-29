@@ -1,5 +1,7 @@
 """Modo catálogo (store.json → commerce.mode): sin pago ni stock, solo consulta."""
 import copy
+import os
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ImproperlyConfigured
@@ -73,8 +75,9 @@ class CatalogModeTests(APITestCase):
         self.assertEqual(pay.status_code, status.HTTP_403_FORBIDDEN)
 
     @override_settings(STORE=TEXTIL)
+    @mock.patch.dict(os.environ, {'MERCADOPAGO_ACCESS_TOKEN': 'test-token'}, clear=False)
     def test_shop_mode_still_accepts_payment_requests(self):
         self.client.force_authenticate(self.user)
-        pay = self.client.post('/api/payment/make-payment', {'shipping_id': 999999}, format='json')
-        # Pasa el permiso y recién falla al buscar el envío inexistente.
-        self.assertEqual(pay.status_code, status.HTTP_404_NOT_FOUND)
+        pay = self.client.post('/api/payment/make-payment', {}, format='json')
+        # Pasa el permiso y recién falla por faltar los datos del pedido.
+        self.assertEqual(pay.status_code, status.HTTP_400_BAD_REQUEST)
