@@ -19,6 +19,17 @@
       "item_label": "Prenda hecha a mano"
     }
   ],
+  "commerce": {
+    "mode": "catalog",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "whatsapp_message": "Hola, me interesa {product}: {url}"
+  },
   "web": {
     "title": "Colilarga — Ropa confeccionada a mano",
     "description": "Ropa confeccionada a mano, prenda por prenda. Piezas de lana y telas nobles hechas con oficio en el sur de Chile.",
