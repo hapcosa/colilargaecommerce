@@ -19,6 +19,12 @@ from django.core.exceptions import ImproperlyConfigured
 # Tipo de los productos sin catálogo: existen pero no se listan en la tienda.
 GENERAL_PRODUCT_TYPE = 'general'
 
+# Modo de venta. "shop": carrito y pago en la tienda. "catalog": sin pago ni
+# stock; cada producto lleva a un chat de WhatsApp/Instagram para consultar.
+COMMERCE_SHOP = 'shop'
+COMMERCE_CATALOG = 'catalog'
+COMMERCE_MODES = (COMMERCE_SHOP, COMMERCE_CATALOG)
+
 SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 REQUIRED_TEXT = ('slug', 'name', 'short_name', 'description', 'domain')
 REQUIRED_CATALOG_TEXT = ('slug', 'path', 'label', 'singular', 'category_type')
@@ -65,6 +71,20 @@ def validate_store(data, path='store.json'):
     if 'rubro' in data and not (isinstance(data['rubro'], str) and SLUG_RE.match(data['rubro'])):
         _fail(path, '"rubro" (opcional) es un slug, ej. "joyeria" o "textil"')
 
+    commerce = data.setdefault('commerce', {})
+    if not isinstance(commerce, dict):
+        _fail(path, '"commerce" debe ser un objeto')
+    commerce.setdefault('mode', COMMERCE_SHOP)
+    if commerce['mode'] not in COMMERCE_MODES:
+        _fail(path, f'commerce.mode debe ser uno de {", ".join(COMMERCE_MODES)}')
+    sizes = commerce.setdefault('sizes', [])
+    if not isinstance(sizes, list) or not all(
+            isinstance(size, str) and size.strip() for size in sizes):
+        _fail(path, 'commerce.sizes debe ser una lista de textos (ej. ["S", "M"])')
+    commerce.setdefault('whatsapp_message', 'Hola, me interesa {product}: {url}')
+    if not isinstance(commerce['whatsapp_message'], str):
+        _fail(path, 'commerce.whatsapp_message debe ser texto')
+
     data.setdefault('tagline', '')
     data.setdefault('email_signature', data['name'])
     data.setdefault('email_from_name', data['name'])
@@ -85,6 +105,11 @@ def load_store(path):
 def _store():
     from django.conf import settings
     return settings.STORE
+
+
+def is_catalog_mode():
+    """True si la tienda no cobra: muestra productos y deriva a un chat."""
+    return _store()['commerce']['mode'] == COMMERCE_CATALOG
 
 
 def catalogs():

@@ -6,11 +6,18 @@ import { ProductGallery } from '@/components/ui/ProductGallery';
 import { ProductCard } from '@/components/ui/ProductCard';
 import { StarRating } from '@/components/ui/StarRating';
 import { AddToCartButton } from '@/components/ui/AddToCartButton';
+import { ConsultButtons } from '@/components/ui/ConsultButtons';
 import { WishlistButton } from '@/components/ui/WishlistButton';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { formatCLP } from '@/lib/format';
 import { absoluteUrl } from '@/lib/site';
-import { catalogBySlug, catalogHref, primaryCatalog } from '@/lib/store-config';
+import {
+  catalogBySlug,
+  catalogHref,
+  catalogMode,
+  commerceSizes,
+  primaryCatalog,
+} from '@/lib/store-config';
 
 interface PageProps {
   // Next 15 entrega los parámetros de ruta como promesa.
@@ -58,8 +65,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
   // Una pieza vendida conserva su ficha (el enlace compartido en redes sigue
   // vivo), pero no se puede comprar. `sold` lo deriva el backend del stock
   // (`available_stock === 0`), así que las dos condiciones dicen lo mismo.
-  const vendida = product.sold;
-  const outOfStock = vendida || product.available_stock === 0;
+  const vendida = !catalogMode && product.sold;
+  const outOfStock = !catalogMode && (vendida || product.available_stock === 0);
   const avgRating =
     reviews.length > 0
       ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
@@ -151,7 +158,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
             )}
           </div>
 
-          {/* Stock */}
+          {/* Stock (no aplica en modo catálogo) */}
+          {!catalogMode && (
           <div className="flex flex-col gap-1">
             <p
               className={[
@@ -172,6 +180,26 @@ export default async function ProductDetailPage({ params }: PageProps) {
               </p>
             )}
           </div>
+          )}
+
+          {/* Tallas (modo catálogo): todas las de la tienda, sin stock */}
+          {catalogMode && commerceSizes.length > 0 && (
+            <div>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-piedra-600">
+                Tallas
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {commerceSizes.map((size) => (
+                  <li
+                    key={size}
+                    className="rounded-full border border-piedra-200 px-3 py-1 text-sm text-piedra-700"
+                  >
+                    {size}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Variantes */}
           {product.variants.filter((v) => v.is_active).length > 0 && (
@@ -213,7 +241,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="flex-1">
-              <AddToCartButton productId={product.id} outOfStock={outOfStock} />
+              {catalogMode ? (
+                <ConsultButtons
+                  productName={product.name}
+                  productUrl={absoluteUrl(`/productos/${product.slug ?? product.id}`)}
+                />
+              ) : (
+                <AddToCartButton productId={product.id} outOfStock={outOfStock} />
+              )}
             </div>
             <WishlistButton productId={product.id} />
           </div>

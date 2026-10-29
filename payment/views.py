@@ -9,6 +9,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from billing import services as billing
+from core.permissions import CommerceEnabled
 from carrito.models import Carrito, CarritoItem
 from orders.models import Order, OrderItem
 from product.models import Product
@@ -234,7 +235,7 @@ def _valid_webhook_signature(request, data_id):
 
 
 class ProcessPaymentView(APIView):
-    permission_classes = (permissions.AllowAny,)
+    permission_classes = (permissions.AllowAny, CommerceEnabled)
     # Cada llamada crea una orden y pega a MercadoPago: es la vista mas cara y
     # abusable del sitio, y acepta invitados sin autenticar.
     throttle_scope = 'payment'

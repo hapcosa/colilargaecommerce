@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useCartStore, selectTotalItems } from '@/lib/store/cart';
+import { catalogMode } from '@/lib/store-config';
 
 export function CartBadge() {
   // Evita mismatch de hidratación: localStorage no existe en SSR.
@@ -10,6 +11,9 @@ export function CartBadge() {
   useEffect(() => setMounted(true), []);
 
   const total = useCartStore(selectTotalItems);
+
+  // Modo catálogo: no hay carrito.
+  if (catalogMode) return null;
 
   return (
     <Link

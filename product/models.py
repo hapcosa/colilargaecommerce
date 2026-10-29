@@ -9,7 +9,7 @@ from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.utils.text import slugify
 
-from core.store import GENERAL_PRODUCT_TYPE
+from core.store import GENERAL_PRODUCT_TYPE, is_catalog_mode
 
 
 class AttributeKind(models.TextChoices):
@@ -41,10 +41,15 @@ class ProductQuerySet(models.QuerySet):
         return self.annotate(_variant_stock=Subquery(variant_stock))
 
     def available(self):
+        # Modo catalogo: no hay stock que agotar, todo producto se lista.
+        if is_catalog_mode():
+            return self.with_available_stock()
         return self.with_available_stock().filter(
             Q(_variant_stock__isnull=True, stock__gt=0) | Q(_variant_stock__gt=0))
 
     def sold_out(self):
+        if is_catalog_mode():
+            return self.none()
         return self.with_available_stock().filter(
             Q(_variant_stock__isnull=True, stock=0) | Q(_variant_stock=0))
 
@@ -95,7 +100,11 @@ class Product(models.Model):
 
     @property
     def sold(self):
-        """Agotado. Derivado del stock; ya no es un campo que se escriba."""
+        """Agotado. Derivado del stock; ya no es un campo que se escriba.
+
+        En modo catalogo (sin stock) nunca esta agotado."""
+        if is_catalog_mode():
+            return False
         return self.available_stock == 0
 
     def save(self, *args, **kwargs):
