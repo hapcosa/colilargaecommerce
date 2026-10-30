@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { Product } from '@/types/product';
 import { formatCLP } from '@/lib/format';
 import { WishlistButton } from '@/components/ui/WishlistButton';
+import { catalogMode } from '@/lib/store-config';
 
 interface ProductCardProps {
   product: Product;
@@ -36,7 +37,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
           )}
           <div className="absolute left-2 top-2 flex flex-col gap-1">
-            {(product.sold || product.available_stock === 0) && (
+            {!catalogMode && (product.sold || product.available_stock === 0) && (
               <span className="rounded-full bg-piedra-800/80 px-2.5 py-0.5 text-xs font-medium text-piedra-50">
                 {product.sold ? 'Vendida' : 'Agotado'}
               </span>

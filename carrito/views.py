@@ -4,6 +4,8 @@ from rest_framework import permissions, status
 from django.db import transaction
 from django.db.models import Sum
 
+from core.permissions import CommerceEnabled
+
 from .models import Carrito, CarritoItem
 from product.models import Product
 from product.serializers import ProductSerializer
@@ -47,6 +49,8 @@ class GetItemsView(APIView):
 
 
 class AddItemView(APIView):
+    permission_classes = (permissions.IsAuthenticated, CommerceEnabled)
+
     def put(self, request, format=None):
         data = request.data
         try:
@@ -110,6 +114,8 @@ class GetItemTotalView(APIView):
 
 
 class UpdateItemView(APIView):
+    permission_classes = (permissions.IsAuthenticated, CommerceEnabled)
+
     def put(self, request, format=None):
         data = request.data
         try:
@@ -216,6 +222,7 @@ class ReplaceCartView(APIView):
     servidor no ve nada y el checkout responde "No tienes productos en tu
     carrito" aunque el resumen muestre los productos.
     """
+    permission_classes = (permissions.IsAuthenticated, CommerceEnabled)
 
     def post(self, request, format=None):
         entries = request.data.get('cart_items')

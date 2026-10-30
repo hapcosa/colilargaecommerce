@@ -64,6 +64,29 @@ Cada catálogo es una vitrina pública:
 El primer catálogo es el principal ("Ver todo", botones de la portada). Django
 valida el archivo al arrancar y dice qué falta si algo está mal.
 
+### `store.json`: modo de venta (`commerce`)
+
+Opcional. Sin esta clave la tienda vende normalmente (carrito + MercadoPago).
+
+```jsonc
+"commerce": {
+  "mode": "catalog",   // "shop" (por defecto) o "catalog"
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "whatsapp_message": "Hola, me interesa {product}: {url}"
+}
+```
+
+En modo `catalog` la tienda funciona como vitrina:
+- No hay carrito ni checkout (`/carrito` y `/checkout` dan 404) ni icono de
+  carrito; la API rechaza `make-payment` y las altas al carrito con 403.
+- **Sin stock:** ningún producto se oculta ni se marca "Agotado", tenga o no
+  stock cargado.
+- La ficha del producto muestra **todas las `sizes`** y, en vez de "Añadir al
+  carrito", los botones **Consultar por WhatsApp** (con el nombre y el enlace del
+  producto en el mensaje) e **Instagram** (mensaje directo). Salen de
+  `web.contact.whatsapp_url` e `instagram_url`; si falta uno, ese botón no se
+  muestra.
+
 ## 3. Base de datos y datos demo
 
 Cada tienda tiene **su propia base**. En el `.env` del fork:
