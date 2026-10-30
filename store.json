@@ -6,7 +6,7 @@
   "description": "Ecommerce de ropa confeccionada a mano.",
   "email_signature": "Colilarga — ropa hecha a mano",
   "email_from_name": "Colilarga - Ropa hecha a mano",
-  "domain": "colilarga.example.cl",
+  "domain": "colilarga.piedrasdelrayadito.cl",
   "rubro": "textil",
   "catalogs": [
     {
@@ -39,7 +39,7 @@
     "logo_height": 294,
     "og_footer": "Ropa hecha a mano · Chile",
     "contact": {
-      "email": "contacto@colilarga.example.cl",
+      "email": "contacto@colilarga.piedrasdelrayadito.cl",
       "instagram_url": "https://instagram.com/colilargataller",
       "whatsapp_url": "https://wa.me/56900000000"
     }
