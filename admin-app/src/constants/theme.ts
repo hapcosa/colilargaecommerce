@@ -10,22 +10,22 @@ import { Platform } from 'react-native';
 
 /** Tokens de marca, en hex. Equivalen a las variables RGB de la web. */
 export const Brand = {
-  piedra50: '#FBF9F6',
-  piedra100: '#F5F1EC',
+  piedra50: '#FCF9F4',
+  piedra100: '#F6F2EB',
   piedra200: '#E8E1D8',
   piedra400: '#8B8073',
   piedra700: '#504841',
   piedra800: '#38322D',
   piedra900: '#241F1C',
-  tierra50: '#FCF2EE',
-  tierra500: '#A84A34',
-  tierra600: '#8F3B29',
+  tierra50: '#FCF0F1',
+  tierra500: '#A64248',
+  tierra600: '#8E343C',
   agata500: '#A07A4A',
   /** Oxido: destructivo/rechazado. Ya lo usa `utils/order-status.ts`. */
   oxido: '#A15C4A',
-  /** Cafe oscuro y terracota claro (provisorios hasta tener logo): colores de marca. */
+  /** Cafe oscuro y granate claro (provisorios hasta tener logo): colores de marca. */
   logoNegro: '#241F1C',
-  logoNaranjo: '#D9704F',
+  logoNaranjo: '#E0707A',
   /** Grises entre el negro del logo y la piedra, para superficies oscuras. */
   carbon800: '#302A26',
   carbon700: '#423A35',
