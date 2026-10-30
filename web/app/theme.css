@@ -8,13 +8,13 @@
  *   agata  = acento calido (superficies, bordes, detalles)
  *
  * PALETA PROVISORIA de Colilarga (todavia no hay logo): neutros crema/lino,
- * terracota (primario) y ocre lana (acento). Pasos 500/600 de texto y botones
+ * granate suave (primario) y ocre lana (acento). Pasos 500/600 de texto y botones
  * verificados AA (>= 4.5:1) sobre el fondo piedra-50.
  */
 :root {
   /* Piedra — neutros calidos de lino, del crudo al cafe casi negro */
-  --color-piedra-50: 251 249 246;
-  --color-piedra-100: 245 241 236;
+  --color-piedra-50: 252 249 244;
+  --color-piedra-100: 246 242 235;
   --color-piedra-200: 232 225 216;
   --color-piedra-300: 208 198 185;
   --color-piedra-400: 139 128 115;
@@ -24,18 +24,18 @@
   --color-piedra-800: 56 50 45;
   --color-piedra-900: 36 31 28;
 
-  /* Tierra — terracota (primario: enlaces, botones, estado activo).
+  /* Tierra — granate suave (primario: enlaces, botones, estado activo).
      Los pasos de accion son el 500 y el 600 (AA); el 400 solo para bordes. */
-  --color-tierra-50: 252 242 238;
-  --color-tierra-100: 249 225 217;
-  --color-tierra-200: 241 196 182;
-  --color-tierra-300: 228 153 130;
-  --color-tierra-400: 196 100 78;
-  --color-tierra-500: 168 74 52;
-  --color-tierra-600: 143 59 41;
-  --color-tierra-700: 118 49 35;
-  --color-tierra-800: 94 40 29;
-  --color-tierra-900: 72 31 23;
+  --color-tierra-50: 252 240 241;
+  --color-tierra-100: 248 221 224;
+  --color-tierra-200: 240 190 197;
+  --color-tierra-300: 227 146 158;
+  --color-tierra-400: 198 94 108;
+  --color-tierra-500: 166 66 72;
+  --color-tierra-600: 142 52 60;
+  --color-tierra-700: 117 43 50;
+  --color-tierra-800: 93 35 41;
+  --color-tierra-900: 71 28 33;
 
   /* Ágata — ocres de lana: superficies cálidas, bordes y detalles */
   --color-agata-50: 251 247 238;
