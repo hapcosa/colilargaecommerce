@@ -13,11 +13,11 @@ export const contentType = 'image/png';
 // Espejo literal de app/theme.css: Satori no resuelve variables CSS, asi que
 // estos valores hay que actualizarlos a mano si cambia la paleta (un fork
 // tambien los cambia; ver docs/FORK.md).
-const PIEDRA_50 = 'rgb(250, 250, 249)';
-const PIEDRA_500 = 'rgb(115, 115, 112)';
-const PIEDRA_900 = 'rgb(29, 29, 27)';
-const TIERRA_600 = 'rgb(168, 72, 14)';
-const AGATA_500 = 'rgb(168, 137, 104)';
+const PIEDRA_50 = 'rgb(252, 249, 244)';
+const PIEDRA_500 = 'rgb(112, 102, 92)';
+const PIEDRA_900 = 'rgb(36, 31, 28)';
+const TIERRA_600 = 'rgb(142, 52, 60)';
+const AGATA_500 = 'rgb(160, 122, 74)';
 
 /**
  * Carga la variante serif (Cormorant Garamond) solo para el texto pedido.

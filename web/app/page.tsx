@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { fetchHeroImages, fetchProducts } from '@/lib/api';
 import { HeroMosaic } from '@/components/home/HeroMosaic';
@@ -49,7 +50,14 @@ export default async function HomePage() {
             <p className="font-manuscrita text-2xl text-tierra-700">{home.eyebrow}</p>
 
             <h1 className="text-balance font-serif text-5xl font-medium leading-tight text-piedra-900 drop-shadow-sm sm:text-7xl">
-              {store.name}
+              <Image
+                src={store.web.logo}
+                alt={store.name}
+                width={store.web.logo_width}
+                height={store.web.logo_height}
+                priority
+                className="mx-auto h-auto w-full max-w-[22rem] sm:max-w-md"
+              />
             </h1>
 
             <p className="max-w-prosa text-lg leading-relaxed text-piedra-800">

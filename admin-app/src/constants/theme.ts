@@ -10,26 +10,26 @@ import { Platform } from 'react-native';
 
 /** Tokens de marca, en hex. Equivalen a las variables RGB de la web. */
 export const Brand = {
-  piedra50: '#FAF9F6',
-  piedra100: '#F4F1EC',
-  piedra200: '#E7E2D9',
-  piedra400: '#B5AB9B',
-  piedra700: '#5C554B',
-  piedra800: '#3F3A33',
-  piedra900: '#26231F',
-  tierra50: '#FAF3EE',
-  tierra500: '#AD5C3A',
-  tierra600: '#944A2D',
-  agata500: '#CB872F',
+  piedra50: '#FCF9F4',
+  piedra100: '#F6F2EB',
+  piedra200: '#E8E1D8',
+  piedra400: '#8B8073',
+  piedra700: '#504841',
+  piedra800: '#38322D',
+  piedra900: '#241F1C',
+  tierra50: '#FCF0F1',
+  tierra500: '#A64248',
+  tierra600: '#8E343C',
+  agata500: '#A07A4A',
   /** Oxido: destructivo/rechazado. Ya lo usa `utils/order-status.ts`. */
   oxido: '#A15C4A',
-  /** Negro y naranjo tomados del PNG del logo: son los colores de la marca. */
-  logoNegro: '#1D1D1B',
-  logoNaranjo: '#DA5F15',
+  /** Cafe oscuro y granate claro (provisorios hasta tener logo): colores de marca. */
+  logoNegro: '#241F1C',
+  logoNaranjo: '#E0707A',
   /** Grises entre el negro del logo y la piedra, para superficies oscuras. */
-  carbon800: '#2A2A28',
-  carbon700: '#3A3A37',
-  carbon400: '#9A9892',
+  carbon800: '#302A26',
+  carbon700: '#423A35',
+  carbon400: '#A39A8E',
 } as const;
 
 export const Colors = {

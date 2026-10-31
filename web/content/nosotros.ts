@@ -1,18 +1,17 @@
 /** Página /nosotros. Contenido propio de la tienda (ver content/README.md). */
 export const nosotros = {
   description:
-    'La historia de Piedras Rayadito: joyería y lapidación artesanal de piedras de Chiloé.',
+    'La historia de Colilarga: ropa confeccionada a mano, prenda por prenda.',
   eyebrow: 'nuestra historia',
-  title: 'Piedras de Chiloé, hechas joya',
+  title: 'Ropa hecha a mano, con tiempo',
   paragraphs: [
-    'Piedras Rayadito nace en el sur de Chile, en las playas de la isla de ' +
-      'Chiloé, donde recogemos ágatas, jaspes y minerales pulidos por el mar. ' +
-      'Cada piedra guarda millones de años de historia; nuestro trabajo es revelarla.',
-    'Lapidamos y montamos cada pieza a mano, una por una. No hacemos ' +
-      'producción en serie: lo que ves es único, y por eso puede tener ' +
-      'pequeñas variaciones de color y forma respecto de las fotografías. Esa ' +
-      'es, precisamente, la huella de lo artesanal.',
-    'Trabajamos con oficio, paciencia y respeto por el material. Creemos en ' +
-      'objetos que duran, que se heredan y que cuentan de dónde vienen.',
+    'Colilarga nace del gusto por el trabajo manual: tejer, coser y terminar ' +
+      'cada prenda con paciencia. Elegimos lanas y telas nobles, pensadas para ' +
+      'abrigar y para durar.',
+    'Confeccionamos cada pieza a mano, una por una. No hacemos producción en ' +
+      'serie: por eso puede haber pequeñas variaciones de color, textura y ' +
+      'medida respecto de las fotografías. Esa es la huella de lo artesanal.',
+    'Creemos en prendas que se cuidan, se reparan y se heredan, y en conocer ' +
+      'a quien las hizo.',
   ],
 };
