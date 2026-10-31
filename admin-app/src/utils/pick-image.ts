@@ -4,6 +4,7 @@
  * El backend lo guarda tal cual en `photos/%y/%m`.
  */
 import * as ImagePicker from 'expo-image-picker';
+import { Alert } from 'react-native';
 
 import type { LocalImage } from '@/api/products';
 
@@ -39,4 +40,29 @@ export async function pickFromLibrary(multiple = false): Promise<LocalImage[]> {
   });
   if (res.canceled) return [];
   return res.assets.map(toLocalImage);
+}
+
+/**
+ * Pregunta de dónde sacar la foto (cámara o galería) y devuelve lo elegido.
+ * `[]` si el usuario cancela.
+ */
+export function pickPhotos(multiple = false): Promise<LocalImage[]> {
+  return new Promise((resolve) => {
+    Alert.alert(
+      'Agregar foto',
+      '¿De dónde la quieres sacar?',
+      [
+        {
+          text: 'Cámara',
+          onPress: async () => {
+            const img = await takePhoto();
+            resolve(img ? [img] : []);
+          },
+        },
+        { text: 'Galería', onPress: async () => resolve(await pickFromLibrary(multiple)) },
+        { text: 'Cancelar', style: 'cancel', onPress: () => resolve([]) },
+      ],
+      { cancelable: true, onDismiss: () => resolve([]) },
+    );
+  });
 }

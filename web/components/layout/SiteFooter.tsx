@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SuggestionForm } from './SuggestionForm';
-import { catalogHref, catalogs, contact, store } from '@/lib/store-config';
+import { catalogHref, catalogMode, catalogs, contact, store } from '@/lib/store-config';
 
 // Contacto y redes: store.json, con override por entorno (ver lib/store.ts).
 const CONTACT_EMAIL = contact.email;
@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { href: '/nosotros', label: 'Nosotros' },
   { href: '/faq', label: 'Preguntas frecuentes' },
   { href: '/contacto', label: 'Contacto' },
-  { href: '/dashboard', label: 'Mi cuenta' },
+  ...(catalogMode ? [] : [{ href: '/dashboard', label: 'Mi cuenta' }]),
 ];
 
 const LEGAL_LINKS = [

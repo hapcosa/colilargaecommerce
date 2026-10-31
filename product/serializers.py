@@ -101,7 +101,7 @@ class ProductSerializer(serializers.ModelSerializer):
         model=Product
         fields = [
             'id', 'name', 'slug', 'product_type', 'photo', 'description',
-            'price', 'compare_price', 'category', 'sold', 'status',
+            'price', 'compare_price', 'instagram_url', 'category', 'sold', 'status',
             'is_featured', 'date_created', 'available_stock',
             'attributes', 'variants', 'gallery',
         ]

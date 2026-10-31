@@ -63,6 +63,25 @@ class AdminProductApiTests(APITestCase):
         payload.update(overrides)
         return payload
 
+    def test_instagram_url_is_optional_and_saved(self):
+        self.client.force_authenticate(self.staff)
+        res = self.client.post('/api/admin/products/', self._create_payload(),
+                               format='multipart')
+        self.assertEqual(res.status_code, status.HTTP_201_CREATED, res.content)
+        self.assertEqual(res.data['instagram_url'], '')
+        url = 'https://www.instagram.com/p/abc123/'
+        res = self.client.patch(f"/api/admin/products/{res.data['id']}/",
+                                {'instagram_url': url}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_200_OK, res.content)
+        self.assertEqual(Product.objects.get().instagram_url, url)
+
+    def test_instagram_url_must_be_a_url(self):
+        self.client.force_authenticate(self.staff)
+        res = self.client.post(
+            '/api/admin/products/',
+            self._create_payload(instagram_url='no es un link'), format='multipart')
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+
     # --- permisos ---
     def test_create_requires_staff(self):
         self.client.force_authenticate(self.customer)

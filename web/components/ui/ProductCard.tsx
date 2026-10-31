@@ -18,7 +18,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <div className="group relative flex flex-col overflow-hidden rounded-xl border border-piedra-200 bg-white transition-shadow hover:shadow-md">
       {/* Favorito: hermano del enlace (no anidado en el <a>) y por encima (z-10). */}
       <div className="absolute right-2 top-2 z-10">
-        <WishlistButton productId={product.id} variant="icon" />
+        {!catalogMode && <WishlistButton productId={product.id} variant="icon" />}
       </div>
 
       <Link href={href} className="flex flex-1 flex-col">

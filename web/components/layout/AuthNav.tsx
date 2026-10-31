@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { catalogMode } from '@/lib/store-config';
 import { useAuthStore } from '@/lib/store/auth';
 
 export function AuthNav() {
@@ -12,7 +13,8 @@ export function AuthNav() {
   const { user, logout } = useAuthStore();
   const router = useRouter();
 
-  if (!mounted) return null;
+  // Modo catálogo: no hay cuentas de cliente.
+  if (!mounted || catalogMode) return null;
 
   if (user) {
     return (

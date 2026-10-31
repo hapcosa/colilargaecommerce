@@ -4,8 +4,8 @@
  * PATCH/DELETE a /api/admin/products/{id}/. Dinero en entero CLP.
  */
 import { Image } from 'expo-image';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -44,7 +44,7 @@ import { ProductFormFields, type ProductFormValue } from '@/components/product-f
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { cropFromViewer, type ViewerTransform } from '@/utils/crop-image';
-import { pickFromLibrary, takePhoto } from '@/utils/pick-image';
+import { pickFromLibrary, pickPhotos, takePhoto } from '@/utils/pick-image';
 import { catalogSingularsText } from '@/constants/store';
 
 /** Óxido de la paleta tierra (mismo tono que el estado "rechazado"). */
@@ -100,6 +100,7 @@ export default function EditProductScreen() {
           description: product.description,
           price: String(product.price),
           comparePrice: product.compare_price ? String(product.compare_price) : '',
+          instagramUrl: product.instagram_url ?? '',
           // 'general' es el estado heredado: no es elegible, asi que el form
           // arranca vacio y obliga a clasificar el producto antes de guardar.
           productType: product.product_type === 'general' ? null : product.product_type,
@@ -119,6 +120,13 @@ export default function EditProductScreen() {
     })();
   }, [productId]);
 
+  // Al volver de crear una categoría, solo se refresca la lista (el form queda intacto).
+  useFocusEffect(
+    useCallback(() => {
+      getCategories().then(setCategories).catch(() => {});
+    }, []),
+  );
+
   async function onTakePhoto() {
     const img = await takePhoto();
     if (img) setNewPhoto(img);
@@ -129,7 +137,7 @@ export default function EditProductScreen() {
   }
 
   async function onAddGalleryImages() {
-    const imgs = await pickFromLibrary(true);
+    const imgs = await pickPhotos(true);
     if (imgs.length === 0) return;
     setAddingImages(true);
     try {
@@ -234,6 +242,7 @@ export default function EditProductScreen() {
           description: form.description.trim(),
           price: Number(form.price),
           compare_price: form.comparePrice ? Number(form.comparePrice) : 0,
+          instagram_url: form.instagramUrl,
           category: form.categoryId!,
           product_type: form.productType!,
           status: form.status,
