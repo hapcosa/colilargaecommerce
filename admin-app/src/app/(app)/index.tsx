@@ -89,6 +89,14 @@ export default function DashboardScreen() {
               </ThemedText>
             </Pressable>
           </Link>
+          <Link href="/(app)/textos" asChild>
+            <Pressable style={StyleSheet.flatten([styles.card, { backgroundColor: theme.backgroundElement }])}>
+              <ThemedText type="default">Textos del sitio</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
+                Cambiar los textos de la portada y de Quiénes somos
+              </ThemedText>
+            </Pressable>
+          </Link>
           <Link href="/(app)/orders" asChild>
             <Pressable style={StyleSheet.flatten([styles.card, { backgroundColor: theme.backgroundElement }])}>
               <ThemedText type="default">Pedidos</ThemedText>
