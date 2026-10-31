@@ -30,6 +30,7 @@ export type Product = {
   description: string;
   price: number;
   compare_price: number;
+  instagram_url: string;
   category: number;
   status: ProductStatus;
   is_featured: boolean;
@@ -75,6 +76,8 @@ export type ProductFields = {
   description: string;
   price: number;
   compare_price: number;
+  /** Link a la publicación de Instagram (opcional, '' = sin link). */
+  instagram_url: string;
   category: number;
   product_type: ProductType;
   status: ProductStatus;
@@ -138,6 +141,7 @@ function fieldsToParams(fields: ProductFields): Record<string, string> {
     description: fields.description,
     price: String(fields.price),
     compare_price: String(fields.compare_price),
+    instagram_url: fields.instagram_url,
     category: String(fields.category),
     product_type: fields.product_type,
     status: fields.status,

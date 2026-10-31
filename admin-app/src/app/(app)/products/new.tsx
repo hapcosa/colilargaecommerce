@@ -3,8 +3,8 @@
  * POST /api/admin/products/. Dinero en entero CLP (sin decimales).
  */
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -36,7 +36,7 @@ import { ProductFormFields, type ProductFormValue } from '@/components/product-f
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { cropFromViewer, type ViewerTransform } from '@/utils/crop-image';
-import { pickFromLibrary, takePhoto } from '@/utils/pick-image';
+import { pickFromLibrary, pickPhotos, takePhoto } from '@/utils/pick-image';
 import { catalogSingularsText } from '@/constants/store';
 
 const EMPTY_FORM: ProductFormValue = {
@@ -44,6 +44,7 @@ const EMPTY_FORM: ProductFormValue = {
   description: '',
   price: '',
   comparePrice: '',
+  instagramUrl: '',
   productType: null,
   status: 'published',
   isFeatured: false,
@@ -83,19 +84,28 @@ export default function NewProductScreen() {
   // existe, así que los valores se mandan recién después del POST.
   const atributos = useProductAttributes(form.categoryId);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const cats = await getCategories();
-        setCategories(cats);
-        if (cats[0]) patch({ categoryId: cats[0].id });
-      } catch (e) {
-        Alert.alert('Error', e instanceof Error ? e.message : 'No se cargaron las categorías.');
-      } finally {
-        setLoadingCats(false);
-      }
-    })();
-  }, []);
+  // Se recarga cada vez que la pantalla vuelve a primer plano: al crear una
+  // categoría desde acá, la lista se actualiza sin perder lo ya escrito.
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        try {
+          const cats = await getCategories();
+          setCategories(cats);
+          setForm((f) => {
+            if (f.categoryId != null && cats.some((c) => c.id === f.categoryId)) return f;
+            // Sin elección válida: la más reciente (la recién creada).
+            const last = cats[cats.length - 1];
+            return last ? { ...f, categoryId: last.id } : f;
+          });
+        } catch (e) {
+          Alert.alert('Error', e instanceof Error ? e.message : 'No se cargaron las categorías.');
+        } finally {
+          setLoadingCats(false);
+        }
+      })();
+    }, []),
+  );
 
   async function onTakePhoto() {
     const img = await takePhoto();
@@ -107,7 +117,7 @@ export default function NewProductScreen() {
   }
 
   async function onAddExtras() {
-    const imgs = await pickFromLibrary(true);
+    const imgs = await pickPhotos(true);
     if (imgs.length > 0) setExtras((prev) => [...prev, ...imgs]);
   }
 
@@ -163,6 +173,7 @@ export default function NewProductScreen() {
         description: form.description.trim(),
         price: Number(form.price),
         compare_price: form.comparePrice ? Number(form.comparePrice) : 0,
+        instagram_url: form.instagramUrl,
         category: form.categoryId!,
         product_type: form.productType!,
         status: form.status,

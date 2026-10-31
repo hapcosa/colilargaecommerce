@@ -55,6 +55,8 @@ export interface Product {
   price: number;
   /** Precio tachado/comparación en CLP. 0 = no mostrar. */
   compare_price: number;
+  /** Publicación de Instagram de la prenda ('' = sin link). */
+  instagram_url?: string;
   category: number;
   sold: boolean;
   status: 'draft' | 'published' | 'archived';

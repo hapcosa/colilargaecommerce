@@ -219,7 +219,7 @@ class AdminProductSerializer(serializers.ModelSerializer):
         model = Product
         fields = [
             'id', 'name', 'slug', 'product_type', 'photo', 'description',
-            'price', 'compare_price', 'category', 'status', 'is_featured',
+            'price', 'compare_price', 'instagram_url', 'category', 'status', 'is_featured',
             'stock', 'sold', 'available_stock', 'date_created', 'gallery',
         ]
         read_only_fields = ['id', 'slug', 'available_stock', 'date_created']

@@ -245,12 +245,13 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 <ConsultButtons
                   productName={product.name}
                   productUrl={absoluteUrl(`/productos/${product.slug ?? product.id}`)}
+                  instagramUrl={product.instagram_url || undefined}
                 />
               ) : (
                 <AddToCartButton productId={product.id} outOfStock={outOfStock} />
               )}
             </div>
-            <WishlistButton productId={product.id} />
+            {!catalogMode && <WishlistButton productId={product.id} />}
           </div>
 
           {/* Descripción */}

@@ -74,6 +74,8 @@ class Product(models.Model):
     # Dinero en entero CLP (peso chileno, sin decimales). Ver AGENTS.md.
     price = models.PositiveIntegerField()
     compare_price = models.PositiveIntegerField(default=0)
+    # Publicacion de Instagram donde esta la prenda (opcional, la carga el dueño).
+    instagram_url = models.URLField(max_length=500, blank=True, default='')
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     # Unidades disponibles. En joyeria casi siempre es 1 (pieza unica) o 0
     # (vendida). Si el producto tiene variantes activas, manda la suma de las

@@ -58,6 +58,7 @@ export type ProductFormValue = {
   description: string;
   price: string;
   comparePrice: string;
+  instagramUrl: string;
   productType: ProductType | null;
   status: ProductStatus;
   isFeatured: boolean;
@@ -144,6 +145,19 @@ export function ProductFormFields({
           onChangeText={(t) => onChange({ comparePrice: digitsOnly(t) })}
           keyboardType="number-pad"
           placeholder="0"
+          placeholderTextColor={theme.textSecondary}
+        />
+      </Field>
+
+      <Field label="Link de Instagram (opcional)">
+        <TextInput
+          style={inputStyle}
+          value={value.instagramUrl}
+          onChangeText={(t) => onChange({ instagramUrl: t.trim() })}
+          keyboardType="url"
+          autoCapitalize="none"
+          autoCorrect={false}
+          placeholder="https://www.instagram.com/p/..."
           placeholderTextColor={theme.textSecondary}
         />
       </Field>
