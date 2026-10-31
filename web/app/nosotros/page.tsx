@@ -1,14 +1,26 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { nosotros } from '@/content/nosotros';
+import { fetchSiteTexts } from '@/lib/api';
+import { nosotros as defaults } from '@/content/nosotros';
 import { catalogHref, primaryCatalog } from '@/lib/store-config';
 
 export const metadata: Metadata = {
   title: 'Nosotros',
-  description: nosotros.description,
+  description: defaults.description,
 };
 
-export default function NosotrosPage() {
+// Los textos los puede editar el dueño desde la app: se revalidan cada minuto.
+export const revalidate = 60;
+
+export default async function NosotrosPage() {
+  const texts = await fetchSiteTexts();
+  const nosotros = {
+    eyebrow: texts['nosotros.eyebrow'] ?? defaults.eyebrow,
+    title: texts['nosotros.title'] ?? defaults.title,
+    paragraphs: texts['nosotros.paragraphs']
+      ? texts['nosotros.paragraphs'].split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean)
+      : defaults.paragraphs,
+  };
   return (
     <div className="mx-auto max-w-prosa px-6 py-20">
       <p className="font-manuscrita text-2xl text-tierra-600">{nosotros.eyebrow}</p>

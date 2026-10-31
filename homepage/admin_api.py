@@ -8,7 +8,10 @@ from rest_framework import serializers, viewsets
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import IsAdminUser
 
-from .models import HeroImage
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from .models import SITE_TEXT_KEYS, SITE_TEXT_MAX_LENGTH, HeroImage, SiteText
 
 
 class ActivaPorDefectoField(serializers.BooleanField):
@@ -62,3 +65,30 @@ class AdminHeroImageViewSet(viewsets.ModelViewSet):
     permission_classes = (IsAdminUser,)
     parser_classes = (MultiPartParser, FormParser, JSONParser)
     pagination_class = None
+
+
+class SiteTextsAdminView(APIView):
+    """GET: textos editados. PUT `{texts: {clave: texto}}`: guarda; '' vuelve al texto por defecto."""
+    permission_classes = (IsAdminUser,)
+
+    def get(self, request):
+        return Response({'texts': dict(SiteText.objects.values_list('key', 'value'))})
+
+    def put(self, request):
+        texts = request.data.get('texts')
+        if not isinstance(texts, dict):
+            return Response({'error': 'Falta "texts".'}, status=400)
+        for key, value in texts.items():
+            if key not in SITE_TEXT_KEYS:
+                return Response({'error': f'Texto desconocido: {key}'}, status=400)
+            if not isinstance(value, str) or len(value) > SITE_TEXT_MAX_LENGTH:
+                return Response(
+                    {'error': f'«{key}» debe ser texto de hasta {SITE_TEXT_MAX_LENGTH} caracteres.'},
+                    status=400)
+        for key, value in texts.items():
+            value = value.strip()
+            if value:
+                SiteText.objects.update_or_create(key=key, defaults={'value': value})
+            else:
+                SiteText.objects.filter(key=key).delete()
+        return self.get(request)

@@ -43,3 +43,29 @@ class HeroImage(models.Model):
                 {'is_active': f'Ya hay {self.MAX_ACTIVAS} fotos de portada activas. '
                               'Desactiva una antes de activar esta.'}
             )
+
+
+# Textos del sitio que el dueño puede cambiar desde la app admin. El valor por
+# defecto vive en web/content/*.ts; acá solo se guardan los que se modificaron.
+SITE_TEXT_KEYS = (
+    'home.eyebrow',
+    'home.intro',
+    'home.latestEyebrow',
+    'home.latestTitle',
+    'nosotros.eyebrow',
+    'nosotros.title',
+    # Párrafos separados por una línea en blanco.
+    'nosotros.paragraphs',
+)
+SITE_TEXT_MAX_LENGTH = 4000
+
+
+class SiteText(models.Model):
+    """Un texto editable de la portada o de «Quiénes somos» (override del por defecto)."""
+
+    key = models.CharField(max_length=60, unique=True)
+    value = models.TextField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.key

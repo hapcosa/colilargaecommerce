@@ -190,3 +190,35 @@ class HeroImageMedidasTests(MediaTemporalMixin, TestCase):
         self.assertEqual(res.status_code, 200)
         self.assertIsNone(res.data[0]['width'])
         self.assertIsNone(res.data[0]['height'])
+
+
+class SiteTextsTests(TestCase):
+    def setUp(self):
+        self.staff = User.objects.create_user(
+            email='dueno@x.cl', password='Testpass123', is_staff=True)
+        self.client = APIClient()
+
+    def test_public_starts_empty(self):
+        res = self.client.get('/api/homepage/texts')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json(), {})
+
+    def test_admin_requires_staff(self):
+        res = self.client.put('/api/admin/site-texts/', {'texts': {}}, format='json')
+        self.assertIn(res.status_code, (401, 403))
+
+    def test_save_override_and_reset(self):
+        self.client.force_authenticate(self.staff)
+        res = self.client.put('/api/admin/site-texts/',
+                              {'texts': {'home.intro': ' Hola mundo '}}, format='json')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(self.client.get('/api/homepage/texts').json(),
+                         {'home.intro': 'Hola mundo'})
+        self.client.put('/api/admin/site-texts/', {'texts': {'home.intro': ''}}, format='json')
+        self.assertEqual(self.client.get('/api/homepage/texts').json(), {})
+
+    def test_unknown_key_rejected(self):
+        self.client.force_authenticate(self.staff)
+        res = self.client.put('/api/admin/site-texts/',
+                              {'texts': {'x.y': 'a'}}, format='json')
+        self.assertEqual(res.status_code, 400)

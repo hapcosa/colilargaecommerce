@@ -128,3 +128,14 @@ export async function fetchHeroImages(): Promise<HeroImage[]> {
     return [];
   }
 }
+
+// ---------- Textos editables -----------------------------------------------
+
+/** Textos que el dueño cambió desde la app admin (`{clave: texto}`); `{}` si no hay o la API cae. */
+export async function fetchSiteTexts(): Promise<Record<string, string>> {
+  try {
+    return await apiFetch<Record<string, string>>('/homepage/texts');
+  } catch {
+    return {};
+  }
+}

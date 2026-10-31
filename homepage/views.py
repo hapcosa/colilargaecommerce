@@ -1,8 +1,10 @@
 """API publica de la portada. Montada en /api/homepage/."""
 from rest_framework.generics import ListAPIView
 from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from .models import HeroImage
+from .models import HeroImage, SiteText
 from .serializers import HeroImageSerializer
 
 
@@ -18,3 +20,11 @@ class HeroImageListView(ListAPIView):
 
     def get_queryset(self):
         return HeroImage.objects.filter(is_active=True)[:HeroImage.MAX_ACTIVAS]
+
+
+class SiteTextsView(APIView):
+    """Textos editados por el dueño: `{clave: texto}`. Lo que no viene usa el por defecto."""
+    permission_classes = (AllowAny,)
+
+    def get(self, request):
+        return Response(dict(SiteText.objects.values_list('key', 'value')))

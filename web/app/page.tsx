@@ -1,22 +1,29 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { fetchHeroImages, fetchProducts } from '@/lib/api';
+import { fetchHeroImages, fetchProducts, fetchSiteTexts } from '@/lib/api';
 import { HeroMosaic } from '@/components/home/HeroMosaic';
 import { ProductCard } from '@/components/ui/ProductCard';
-import { home } from '@/content/home';
+import { home as homeDefaults } from '@/content/home';
 import { catalogHref, catalogs, primaryCatalog, store } from '@/lib/store-config';
 
 // Revalida la portada cada 5 min (ni las fotos de portada ni las últimas
 // creaciones cambian a cada instante).
-export const revalidate = 300;
+export const revalidate = 60;
 
 export default async function HomePage() {
-  const [hero, latest] = await Promise.all([
+  const [hero, latest, texts] = await Promise.all([
     fetchHeroImages(),
     fetchProducts({ sortBy: 'date_created', order: 'desc', limit: 8 }).catch(
       () => [],
     ),
+    fetchSiteTexts(),
   ]);
+  const home = {
+    eyebrow: texts['home.eyebrow'] ?? homeDefaults.eyebrow,
+    intro: texts['home.intro'] ?? homeDefaults.intro,
+    latestEyebrow: texts['home.latestEyebrow'] ?? homeDefaults.latestEyebrow,
+    latestTitle: texts['home.latestTitle'] ?? homeDefaults.latestTitle,
+  };
 
   return (
     <div className="min-h-screen">
